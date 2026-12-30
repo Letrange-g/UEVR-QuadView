@@ -10,6 +10,8 @@ Universal Unreal Engine VR Mod (4/5) — **experimental Quad View fork** of [Joe
 
 4.8 - 5.9
 
+Experimental: [UE6.0.0 Win64 setup and limitations](docs/ue6-refresh-20261228.md).
+
 ## Links
 
 - [**Download the Quad View test build**](https://github.com/Letrange-g/UEVR-QuadView/releases)
@@ -104,6 +106,7 @@ For maintainers, every touch point in the code: [docs/quad-view-integration.md](
 - Optional depth buffer integration for improved latency on some headsets
 - Per-game configurations
 - [C++ Plugin system](https://praydog.github.io/uevr-docs/plugins/getting_started.html) and [Blueprint support](https://praydog.github.io/uevr-docs/plugins/blueprint.html) for modders to add additional features like motion controls
+- Spectator/Streamer Improvements to Capture Session
 
 ## Getting Started
 
