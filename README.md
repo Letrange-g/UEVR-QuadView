@@ -29,7 +29,7 @@ Quad View renders four views per frame instead of two:
 | Wide L/R | the whole per-eye field of view | 20% of native per eye by default |
 | Sharp L/R | a small window around where you look | 35% of the eye, native pixel density |
 
-The wide pair fills the periphery cheaply. The sharp pair is a small window at native density, placed where the eye can resolve detail. UEVR composes all four into one normal stereo image with edge blending, so runtimes do not need to stack projection layers. On OpenXR with eye tracking the window follows your gaze; without eye tracking it stays centred or where the offset sliders put it.
+The wide pair fills the periphery cheaply. The sharp pair is a small window at native density, placed where the eye can resolve detail. mbucchia's [Quad-Views-Foveated](https://github.com/mbucchia/Quad-Views-Foveated) OpenXR layer puts all four together into one image per eye, with edge blending and sharpening. On OpenXR with eye tracking the window follows your gaze; without eye tracking it stays centred or where the offset sliders put it.
 
 ![Quad View atlas layout](docs/images/quad-view-atlas.png)
 
@@ -39,7 +39,7 @@ At the default settings the atlas costs about 16% of the pixels of native stereo
 
 ![Quad View settings panel](docs/images/quad-view-settings.png)
 
-*The in-game panel in the test build. This example is tuned: atlas 2596×1876, 10% of native stereo pixels. The defaults are in the table below.*
+*The in-game panel in an earlier test build; the Blending section has changed since. This example is tuned: atlas 2596×1876, 10% of native stereo pixels. The defaults are in the table below.*
 
 | Section | Setting | Default | What it does |
 | --- | --- | --- | --- |
@@ -54,28 +54,23 @@ At the default settings the atlas costs about 16% of the pixels of native stereo
 | Wide views | LOD scale | 0.50 | LOD bias for the wide views. Nanite ignores it. |
 | Wide views | Cull objects smaller than | 0 (off) | Sets `foliage.MinimumScreenSize` for the wide views; the sharp area keeps small objects. |
 | Wide views | CPU particles | 1.00 | Sets `r.EmitterSpawnRateScale`. Whole-image, so it also thins particles in the sharp window. |
-| Blending | Compose into one image | on | Composes the atlas into one stereo image; required for edge blending. |
-| Blending | Edge blend | 0.20 | Share of the sharp window that fades into the wide view. |
-| Blending | Sharp area shape | Rounded | Rectangle, rounded rectangle or ellipse. |
-| Blending | Sharpen the sharp views | 0.50 | Contrast-adaptive sharpening of the sharp window. `0` turns it off. |
-| Blending | Smooth wide-view upscaling | on | Bicubic upscaling of the wide views, so the periphery shimmers less at low resolution. |
+| Blending | Edge blend | 0.20 | Share of the sharp window that fades into the wide view. Applies after a restart. |
+| Blending | Sharpen the sharp views | 0.50 | Contrast-adaptive sharpening of the sharp window. `0` turns it off. Applies after a restart. |
 | Blending | Show sharp area outline | off | Green outline for tuning the window. |
 | Blending | Remove vignette | on | Sets `r.Tonemapper.Quality` while Quad View runs, so each sharp view does not get its own dark edges. |
-| Blending | Share exposure | on | Freezes auto-exposure so the wide and sharp views keep the same brightness. |
-| Blending | Brightness | 1.00 | Multiplier for the composed image; shown and applied when exposure is shared. |
+| Blending | Freeze auto-exposure | off (UE4: on) | Only needed when the sharp area and the periphery differ in brightness. |
 | Blending | Render sharp views first | off | Workaround for games whose Groom hair only draws in the first two views. |
-| Debug | Show wide views only / sharp layer only | off | Inspect periphery quality or isolate the sharp layer. |
 
 ### How to enable
 
-1. Use the **OpenXR** runtime.
-2. In the UEVR menu, set **Rendering Method** to **Quad View (Experimental)**.
-3. Start with **D3D12**.
-4. Optional eye tracking: enable **Follow gaze** under *Sharp views*, then restart the game.
+1. Use the **OpenXR** runtime, and preferably **D3D12**.
+2. Put the Quad-Views-Foveated layer in a `quad-views-layer` folder next to `UEVRBackend.dll` ([which files](docs/quad-view.md#installing-the-layer)).
+3. In the UEVR menu, set **Rendering Method** to **Quad View (Experimental)**.
+4. Restart the game.
 
 ### Requirements and limits
 
-- **OpenXR.** On OpenVR the game renders plain Native Stereo and the panel says so.
+- **OpenXR and the Quad-Views-Foveated layer.** Without them (or when the game runs as administrator) the game renders plain Native Stereo and the panel says why.
 - **UE4** is opt-in (*Allow on Unreal Engine 4*) and should use D3D12. **UE4 + D3D11 is known to crash with four views.** See the [UE4/UE5 compatibility notes](docs/quad-view-ue4-ue5.md) for the workarounds and remaining gaps.
 - Depth submission is disabled while Quad View runs because the atlas layout is not the stereo layout the runtime would reproject with.
 - Foveated-rendering plugins fight Quad View over the views and render targets; UEVR skips plugins whose file name contains `foveat` when Quad View is selected.
