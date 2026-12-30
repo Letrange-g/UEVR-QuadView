@@ -4,7 +4,7 @@ Universal Unreal Engine VR Mod (4/5) — **experimental Quad View fork** of [Joe
 
 > Quad View is an opt-in fourth rendering method. Everything else is the regular UEVR backend.
 >
-> **[Download the test build](https://github.com/Letrange-g/UEVR-QuadView/releases/tag/quadview-fe1bf48)** · **[Upstream PR #42](https://github.com/joeyhodge/UEVR/pull/42)** · **[Full settings and limits](docs/quad-view.md)** · **[UE4/UE5 compatibility notes](docs/quad-view-ue4-ue5.md)**
+> **[Download the test build](https://github.com/Letrange-g/UEVR-QuadView/releases/tag/quadview-1f48190)** · **[Upstream PR #42](https://github.com/joeyhodge/UEVR/pull/42)** · **[Full settings and limits](docs/quad-view.md)** · **[UE4/UE5 compatibility notes](docs/quad-view-ue4-ue5.md)**
 
 ## Supported Engine Versions
 
@@ -64,7 +64,7 @@ At the default settings the atlas costs about 16% of the pixels of native stereo
 ### How to enable
 
 1. Use the **OpenXR** runtime, and preferably **D3D12**.
-2. Put the Quad-Views-Foveated layer in a `quad-views-layer` folder next to `UEVRBackend.dll` ([which files](docs/quad-view.md#installing-the-layer)).
+2. Keep the `quad-views-layer` folder next to `UEVRBackend.dll`. The test build includes it; if you build UEVR yourself, see [which files it needs](docs/quad-view.md#installing-the-layer).
 3. In the UEVR menu, set **Rendering Method** to **Quad View (Experimental)**.
 4. Restart the game.
 
@@ -78,7 +78,7 @@ At the default settings the atlas costs about 16% of the pixels of native stereo
 
 ### Test build
 
-The [release page](https://github.com/Letrange-g/UEVR-QuadView/releases) has `uevr.zip` (injector, backend, nullifier, Lua API and runtime DLLs) and a standalone `UEVRBackend.dll` for existing UEVR installs. The injector needs the **.NET 6 Desktop Runtime**. This is a test build, not an official JoeyHodge or praydog release.
+The [release page](https://github.com/Letrange-g/UEVR-QuadView/releases) has `uevr.zip` (injector, backend, nullifier, Lua API, runtime DLLs and the Quad-Views-Foveated layer). For an existing UEVR install, take the standalone `UEVRBackend.dll` and extract `quad-views-layer.zip` next to it. The injector needs the **.NET 6 Desktop Runtime**. This is a test build, not an official JoeyHodge or praydog release.
 
 Full documentation: [docs/quad-view.md](docs/quad-view.md)
 Engine compatibility notes: [docs/quad-view-ue4-ue5.md](docs/quad-view-ue4-ue5.md)
